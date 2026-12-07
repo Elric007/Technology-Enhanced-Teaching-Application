@@ -1,0 +1,68 @@
+// Warm Editorial Education — Design Tokens
+// Inspired by natural paper, sage botanicals, and calm editorial typography
+
+:root {
+  // Brand & Surface Palette
+  --color-sage: #87977b;
+  --color-sage-hover: #758569;
+  --color-sage-tint: rgba(135, 151, 123, 0.14);
+  --color-forest: #35483a;
+  --color-forest-hover: #2a3a2e;
+  --color-ivory: #f8f6f0;
+  --color-cream: #f0ede3;
+  --color-white: #ffffff;
+  --color-beige: #ded8c9;
+  --color-beige-subtle: rgba(222, 216, 201, 0.65);
+  --color-terracotta: #c17d62;
+  --color-terracotta-tint: rgba(193, 125, 98, 0.14);
+
+  // Typography Colors
+  --color-charcoal: #343832;
+  --color-muted: #6c6f67; // Accessible contrast on #F8F6F0 & #F0EDE3
+  --color-muted-light: #85877f;
+
+  // Semantic Feedback Colors (muted, editorial)
+  --color-success: #466b4c;
+  --color-success-bg: #ebf2ec;
+  --color-warning: #9e6a32;
+  --color-warning-bg: #f8f1e6;
+  --color-danger: #a64b3e;
+  --color-danger-bg: #f9ecea;
+
+  // Typography
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  // Spacing Scale
+  --space-1: 0.25rem;  // 4px
+  --space-2: 0.5rem;   // 8px
+  --space-3: 0.75rem;  // 12px
+  --space-4: 1rem;     // 16px
+  --space-5: 1.25rem;  // 20px
+  --space-6: 1.5rem;   // 24px
+  --space-8: 2rem;     // 32px
+  --space-10: 2.5rem;  // 40px
+  --space-12: 3rem;    // 48px
+
+  // Border Radii
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
+
+  // Restrained Shadows
+  --shadow-xs: 0 1px 2px rgba(52, 56, 50, 0.04);
+  --shadow-sm: 0 2px 8px rgba(52, 56, 50, 0.05);
+  --shadow-md: 0 6px 20px rgba(52, 56, 50, 0.07);
+
+  // Layout
+  --max-width-student: 960px;
+  --max-width-admin: 1200px;
+  --bottom-nav-height: 68px;
+  --topbar-height: 64px;
+
+  // Transitions
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
