@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const url = process.env.SUPABASE_URL || process.env.NG_APP_SUPABASE_URL || '';
-const anonKey =
+const rawUrl = process.env.SUPABASE_URL || process.env.NG_APP_SUPABASE_URL || '';
+const rawKey =
   process.env.SUPABASE_ANON_KEY || process.env.NG_APP_SUPABASE_ANON_KEY || '';
+
+const url = rawUrl.trim().replace(/\/+$/, '');
+const anonKey = rawKey.trim();
 
 if (url && anonKey) {
   const outPath = path.resolve('public', 'env.js');
