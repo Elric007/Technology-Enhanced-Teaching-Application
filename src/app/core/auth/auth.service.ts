@@ -14,6 +14,7 @@ export class AuthService {
   readonly session = signal<Session | null>(null);
   readonly user = signal<User | null>(null);
   readonly profile = signal<Profile | null>(null);
+  readonly profileError = signal<string | null>(null);
   readonly isLoading = signal<boolean>(true);
   readonly isConfigured = this.supabase.isConfigured;
 
@@ -59,6 +60,7 @@ export class AuthService {
           await this.fetchProfile(session.user.id);
         } else {
           this.profile.set(null);
+          this.profileError.set(null);
         }
       });
     } finally {
@@ -73,13 +75,22 @@ export class AuthService {
       .from('profiles')
       .select('*')
       .eq('id', userId)
-      .single();
+      .maybeSingle();
 
-    if (error || !data) {
+    if (error) {
+      console.error('fetchProfile error:', error);
+      this.profileError.set(error.message);
       this.profile.set(null);
       return null;
     }
 
+    if (!data) {
+      this.profileError.set(`No profile row found for user ${userId}`);
+      this.profile.set(null);
+      return null;
+    }
+
+    this.profileError.set(null);
     const prof = data as Profile;
     this.profile.set(prof);
     return prof;

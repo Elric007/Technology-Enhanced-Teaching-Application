@@ -36,8 +36,13 @@ import { LucideEye, LucideUser, LucideShieldCheck } from "@lucide/angular";
               {{ auth.profile()?.full_name || 'Learner' }}
             </h2>
             <p style="font-size: 0.85rem; color: var(--color-muted);">
-              {{ auth.profile()?.email }} · Role: {{ auth.profile()?.role }}
+              {{ auth.profile()?.email || auth.user()?.email }} · Role: {{ auth.profile()?.role || 'unknown' }}
             </p>
+            @if (auth.profileError()) {
+              <p style="font-size: 0.8rem; color: var(--color-danger); margin-top: 4px;">
+                Profile load issue: {{ auth.profileError() }}
+              </p>
+            }
           </div>
         </div>
 
