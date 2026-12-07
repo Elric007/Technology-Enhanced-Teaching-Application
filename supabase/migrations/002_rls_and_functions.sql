@@ -1,6 +1,11 @@
 -- 002_rls_and_functions.sql
 -- Row Level Security policies, auth profile trigger, and server-side grading RPCs
 
+-- Ensure authenticated role has PostgreSQL privileges (RLS policies enforce row-level rules)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant execute on all functions in schema public to authenticated;
+
 -- Helper: Check if current user is admin
 create or replace function public.is_admin()
 returns boolean
